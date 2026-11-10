@@ -85,20 +85,6 @@ output$current_standing <- reactable::renderReactable({
         format = "pct",
         width = 50
       )
-      #p_pb = reactable_coldef_bg_bar(
-      #  header = reactable_header_with_tooltip("PB", "Schedule basierte Wahrscheinlichkeit in den Pro Bowl zu kommen"),
-      #  pctl = "p_pb",
-      #  data = data,
-      #  format = "pct",
-      #  width = 50
-      #),
-      #p_pb_bye = reactable_coldef_bg_bar(
-      #  header = reactable_header_with_tooltip("PB BYE", "Schedule basierte Wahrscheinlichkeit Bye Week im Pro Bowl zu haben"),
-      #  pctl = "p_pb_bye",
-      #  data = data,
-      #  format = "pct",
-      #  width = 50
-      #)
     ),
     columnGroups = list(
       reactable::colGroup(

@@ -84,7 +84,12 @@ magic_number_conf <- shiny::reactive({
         ~ tidyr::replace_na(as.character(.x), "PB")
       )
     ) %>%
-    dplyr::select(franchise_id, franchise_name, team_abbrev:seed_emoji, everything())
+    dplyr::left_join(
+      rfl_schedule_sim_summary %>%
+        dplyr::select(franchise_id, dplyr::starts_with("p_")),
+      by = "franchise_id"
+    ) %>%
+    dplyr::select(franchise_id, franchise_name, dplyr::starts_with("p_sb"), dplyr::starts_with("p_pb"), team_abbrev:seed_emoji, everything())
 
   magic_number_conf
 })
@@ -105,6 +110,34 @@ output$magic_number_table <- reactable::renderReactable({
           width = 200,
           sticky = "left",
           style = list(borderRight = paste("2px solid", color_grey_light)),
+        ),
+        p_sb = reactable_coldef_bg_bar(
+          header = reactable_header_with_tooltip("SB", "Schedule basierte Wahrscheinlichkeit in den Superbowl zu kommen"),
+          pctl = "p_sb",
+          data = data,
+          format = "pct",
+          width = 50,
+        ),
+        p_sb_bye = reactable_coldef_bg_bar(
+          header = reactable_header_with_tooltip("SB BYE", "Schedule basierte Wahrscheinlichkeit eine Bye Week im Superbowl zu haben"),
+          pctl = "p_sb_bye",
+          data = data,
+          format = "pct",
+          width = 50
+        ),
+        p_pb = reactable_coldef_bg_bar(
+          header = reactable_header_with_tooltip("PB", "Schedule basierte Wahrscheinlichkeit in den Pro Bowl zu kommen"),
+          pctl = "p_pb",
+          data = data,
+          format = "pct",
+          width = 50
+        ),
+        p_pb_bye = reactable_coldef_bg_bar(
+          header = reactable_header_with_tooltip("PB BYE", "Schedule basierte Wahrscheinlichkeit eine Bye Week im Pro Bowl zu haben"),
+          pctl = "p_pb_bye",
+          data = data,
+          format = "pct",
+          width = 50
         ),
         wins_season = reactable::colDef("W", width = 50),
         losses_season = reactable::colDef("L", width = 50),
@@ -141,7 +174,7 @@ output$magic_number_table <- reactable::renderReactable({
                reactable_header_with_tooltip(value, franchise_name)
              },
              palette_fun = scale_colors(1:10, c(color_red, color_blue), na_color = color_black),
-             minWidth = 50
+             minWidth = 60
           )
         ),
         team_columns

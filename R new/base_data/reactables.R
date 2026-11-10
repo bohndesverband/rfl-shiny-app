@@ -144,7 +144,7 @@ reactable_coldef_bg_bar <- function(pctl, data, width = 75, format = "pctl", ...
     ...,
     cell = function(value, index) {
       if (format == "pct") {
-        scales::percent(value, accuracy = 1)
+        scales::percent(floor(value * 100) / 100, accuracy = 1)
       } else {
         reactable_cell_pctl(value, index, value_col = NULL, data = data, rank = NULL)
       }
